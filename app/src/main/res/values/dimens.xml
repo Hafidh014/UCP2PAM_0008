@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dimen_padding_small">8dp</dimen>
+    <dimen name="dimen_padding_medium">16dp</dimen>
+    <dimen name="dimen_padding_large">24dp</dimen>
+    <dimen name="dimen_spacing_small">8dp</dimen>
+    <dimen name="dimen_spacing_medium">16dp</dimen>
+    <dimen name="dimen_spacing_large">24dp</dimen>
+    <dimen name="dimen_radius_card">16dp</dimen>
+    <dimen name="dimen_radius_field">12dp</dimen>
+    <dimen name="dimen_component_height">52dp</dimen>
+    <dimen name="text_size_body">16sp</dimen>
+    <dimen name="text_size_title">24sp</dimen>
+    <dimen name="text_size_heading">30sp</dimen>
+</resources>
