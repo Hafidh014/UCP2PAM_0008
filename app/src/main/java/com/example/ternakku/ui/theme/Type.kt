@@ -6,6 +6,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.example.ternakku.R
 
 @Composable
@@ -13,17 +14,17 @@ fun ternakkuTypography() = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Normal,
-        fontSize = dimensionResource(R.dimen.text_size_body),
-        lineHeight = dimensionResource(R.dimen.text_size_body)
+        fontSize = dimensionResource(R.dimen.text_size_body).value.sp,
+        lineHeight = dimensionResource(R.dimen.text_size_body).value.sp
     ),
     headlineMedium = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
-        fontSize = dimensionResource(R.dimen.text_size_title)
+        fontSize = dimensionResource(R.dimen.text_size_title).value.sp
     ),
     headlineLarge = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
-        fontSize = dimensionResource(R.dimen.text_size_heading)
+        fontSize = dimensionResource(R.dimen.text_size_heading).value.sp
     )
 )
