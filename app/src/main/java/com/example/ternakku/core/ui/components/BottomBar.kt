@@ -5,6 +5,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material3.Icon
+import androidx.compose.ui.Modifier
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
@@ -13,13 +14,13 @@ import androidx.compose.ui.res.stringResource
 import com.example.ternakku.R
 
 @Composable
-fun BottomBar(selectedRoute: String, onRouteSelected: (String) -> Unit) {
+fun BottomBar(selectedRoute: String, onRouteSelected: (String) -> Unit, modifier: Modifier = Modifier) {
     val items = listOf(
         RoutesItem("dashboard", R.string.nav_dashboard, Icons.Default.Home),
         RoutesItem("hewan", R.string.nav_hewan, Icons.Default.Pets),
         RoutesItem("profile", R.string.nav_profile, Icons.Default.Person)
     )
-    NavigationBar {
+    NavigationBar(modifier = modifier) {
         items.forEach { item ->
             NavigationBarItem(
                 selected = selectedRoute == item.route,
