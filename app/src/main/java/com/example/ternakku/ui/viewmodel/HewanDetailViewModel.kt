@@ -14,7 +14,9 @@ import kotlinx.coroutines.launch
 data class HewanDetailUiState(
     val isLoading: Boolean = true,
     val hewan: Hewan? = null,
-    val errorMessage: String? = null
+    val errorMessage: String? = null,
+    val isDeleted: Boolean = false,
+    val isDeleting: Boolean = false
 )
 
 class HewanDetailViewModel(private val repository: HewanRepository, private val id: Int) : ViewModel() {
@@ -22,6 +24,17 @@ class HewanDetailViewModel(private val repository: HewanRepository, private val 
     val uiState: StateFlow<HewanDetailUiState> = _uiState.asStateFlow()
 
     init { loadDetail() }
+
+    fun delete() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isDeleting = true, errorMessage = null)
+            when (val result = repository.delete(id)) {
+                is ApiResult.Success -> _uiState.value = _uiState.value.copy(isDeleting = false, isDeleted = true)
+                is ApiResult.Error -> _uiState.value = _uiState.value.copy(isDeleting = false, errorMessage = result.message)
+                ApiResult.Loading -> Unit
+            }
+        }
+    }
 
     private fun loadDetail() {
         viewModelScope.launch {

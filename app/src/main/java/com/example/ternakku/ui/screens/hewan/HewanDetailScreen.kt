@@ -6,6 +6,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import com.example.ternakku.core.ui.components.ConfirmDialog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -26,10 +31,16 @@ import com.example.ternakku.ui.viewmodel.HewanDetailViewModelFactory
 @Composable
 fun HewanDetailScreen(
     id: Int,
+    onDeleted: () -> Unit,
     contentPadding: PaddingValues = PaddingValues(),
     viewModel: HewanDetailViewModel = viewModel(factory = HewanDetailViewModelFactory(ServiceLocator.hewanRepository, id))
 ) {
     val state by viewModel.uiState.collectAsState()
+    val showDeleteDialog = remember { mutableStateOf(false) }
+    LaunchedEffect(state.isDeleted) { if (state.isDeleted) onDeleted() }
+    if (showDeleteDialog.value) {
+        ConfirmDialog(R.string.delete_title, R.string.delete_message, viewModel::delete) { showDeleteDialog.value = false }
+    }
     when {
         state.isLoading -> LoadingView(Modifier.fillMaxSize())
         state.errorMessage != null -> ErrorBanner(state.errorMessage ?: "")

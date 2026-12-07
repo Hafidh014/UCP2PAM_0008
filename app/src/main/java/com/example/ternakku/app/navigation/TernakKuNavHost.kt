@@ -32,7 +32,10 @@ fun TernakKuNavHost() {
             route = Routes.HEWAN_DETAIL,
             arguments = listOf(navArgument("id") { type = NavType.IntType })
         ) { entry ->
-            HewanDetailScreen(entry.arguments?.getInt("id") ?: return@composable)
+            HewanDetailScreen(
+                id = entry.arguments?.getInt("id") ?: return@composable,
+                onDeleted = { navController.popBackStack() }
+            )
         }
         composable(Routes.HEWAN_FORM) { entry ->
             val editId = entry.arguments?.getString("editId")?.toIntOrNull()
