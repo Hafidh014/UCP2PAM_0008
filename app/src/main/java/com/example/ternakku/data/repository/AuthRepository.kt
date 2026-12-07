@@ -6,6 +6,7 @@ import com.example.ternakku.data.model.LoginResponse
 import com.example.ternakku.data.model.RegisterRequest
 import com.example.ternakku.data.model.RegisterResponse
 import com.example.ternakku.data.remote.AuthApi
+import retrofit2.HttpException
 
 class AuthRepository(
     private val api: AuthApi,
@@ -18,15 +19,23 @@ class AuthRepository(
             tokenStorage.saveToken(response.token)
             ApiResult.Success(response)
         },
-        onFailure = { ApiResult.Error(it.message ?: "Login gagal") }
+        onFailure = { ApiResult.Error(errorMessage(it, "Login gagal"), (it as? HttpException)?.code()) }
     )
 
     suspend fun register(username: String, email: String, password: String): ApiResult<RegisterResponse> = runCatching {
         api.register(RegisterRequest(username, email, password))
     }.fold(
         onSuccess = { ApiResult.Success(it) },
-        onFailure = { ApiResult.Error(it.message ?: "Registrasi gagal") }
+        onFailure = { ApiResult.Error(errorMessage(it, "Registrasi gagal"), (it as? HttpException)?.code()) }
     )
+
+    private fun errorMessage(error: Throwable, fallback: String): String {
+        if (error is HttpException) {
+            val body = error.response()?.errorBody()?.string()
+            if (!body.isNullOrBlank()) return body
+        }
+        return error.message ?: fallback
+    }
 
     fun logout() = tokenStorage.clearToken()
     fun hasSession() = tokenStorage.hasSession()
