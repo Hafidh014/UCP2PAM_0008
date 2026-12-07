@@ -24,6 +24,7 @@ import com.example.ternakku.core.ui.components.AppTextField
 import com.example.ternakku.core.ui.components.EmptyView
 import com.example.ternakku.core.ui.components.ErrorBanner
 import com.example.ternakku.core.ui.components.LoadingView
+import com.example.ternakku.core.ui.components.StatusBadge
 import com.example.ternakku.core.util.formatRupiah
 import com.example.ternakku.core.util.formatTanggal
 import com.example.ternakku.di.ServiceLocator
@@ -64,7 +65,7 @@ fun HewanListScreen(
                             Text(hewan.jenis)
                             Text(stringResource(R.string.hewan_birth_format, formatTanggal(hewan.tanggalLahir)))
                             Text(stringResource(R.string.hewan_price_format, formatRupiah(hewan.harga)))
-                            Text(stringResource(R.string.hewan_status_format, hewan.status))
+                            StatusBadge(hewan.status)
                         }
                     }
                 }
