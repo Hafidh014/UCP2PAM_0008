@@ -1,0 +1,41 @@
+package com.example.ternakku.ui.screens.dashboard
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ternakku.R
+import com.example.ternakku.core.ui.components.ErrorBanner
+import com.example.ternakku.core.ui.components.KpiCard
+import com.example.ternakku.core.ui.components.LoadingView
+import com.example.ternakku.di.ServiceLocator
+import com.example.ternakku.ui.viewmodel.DashboardViewModel
+import com.example.ternakku.ui.viewmodel.DashboardViewModelFactory
+
+@Composable
+fun DashboardScreen(
+    contentPadding: PaddingValues = PaddingValues(),
+    viewModel: DashboardViewModel = viewModel(factory = DashboardViewModelFactory(ServiceLocator.hewanRepository))
+) {
+    val state by viewModel.uiState.collectAsState()
+    when {
+        state.isLoading -> LoadingView(Modifier.fillMaxSize())
+        state.errorMessage != null -> ErrorBanner(state.errorMessage ?: "")
+        else -> Column(
+            modifier = Modifier.fillMaxSize().padding(contentPadding).padding(dimensionResource(R.dimen.dimen_padding_medium)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
+        ) {
+            Text(stringResource(R.string.dashboard_title))
+            KpiCard(R.string.dashboard_total, state.totalHewan)
+        }
+    }
+}

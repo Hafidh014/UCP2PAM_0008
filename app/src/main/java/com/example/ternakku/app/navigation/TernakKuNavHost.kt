@@ -9,7 +9,9 @@ import androidx.navigation.navArgument
 import com.example.ternakku.ui.screens.auth.LoginScreen
 import com.example.ternakku.ui.screens.hewan.HewanDetailScreen
 import com.example.ternakku.ui.screens.hewan.HewanFormScreen
+import com.example.ternakku.ui.screens.dashboard.DashboardScreen
 import com.example.ternakku.ui.screens.hewan.HewanListScreen
+import com.example.ternakku.ui.screens.profile.ProfileScreen
 import com.example.ternakku.ui.screens.splash.SplashScreen
 
 @Composable
@@ -26,7 +28,7 @@ fun TernakKuNavHost() {
                 navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } }
             })
         }
-        composable(Routes.DASHBOARD) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }) }
+        composable(Routes.DASHBOARD) { DashboardScreen() }
         composable(Routes.HEWAN) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }) }
         composable(
             route = Routes.HEWAN_DETAIL,
@@ -41,7 +43,11 @@ fun TernakKuNavHost() {
             val editId = entry.arguments?.getString("editId")?.toIntOrNull()
             HewanFormScreen(editId = editId, onSaved = { navController.popBackStack() })
         }
-        composable(Routes.PROFILE) { PlaceholderScreen(Routes.PROFILE) }
+        composable(Routes.PROFILE) {
+            ProfileScreen(onLogout = {
+                navController.navigate(Routes.LOGIN) { popUpTo(0) }
+            })
+        }
     }
 }
 
