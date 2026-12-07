@@ -30,4 +30,14 @@
     <string name="hewan_status">Status</string>
     <string name="btn_save">Simpan</string>
     <string name="error_form_required">Lengkapi data hewan dengan benar</string>
+    <string name="btn_confirm">Ya</string>
+    <string name="btn_cancel">Batal</string>
+    <string name="delete_title">Hapus data hewan?</string>
+    <string name="delete_message">Data hewan yang dihapus tidak dapat dikembalikan.</string>
+    <string name="btn_delete">Hapus</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_total">Total Hewan</string>
+    <string name="profile_title">Profil</string>
+    <string name="profile_session_active">Sesi login aktif</string>
+    <string name="btn_logout">Keluar</string>
 </resources>
