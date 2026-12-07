@@ -1,5 +1,6 @@
 package com.example.ternakku.app.navigation
 
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -13,6 +14,7 @@ import com.example.ternakku.ui.screens.dashboard.DashboardScreen
 import com.example.ternakku.ui.screens.hewan.HewanListScreen
 import com.example.ternakku.ui.screens.profile.ProfileScreen
 import com.example.ternakku.ui.screens.splash.SplashScreen
+import com.example.ternakku.core.ui.components.BottomBar
 
 @Composable
 fun TernakKuNavHost() {
