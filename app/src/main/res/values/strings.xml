@@ -12,4 +12,10 @@
     <string name="state_loading">Memuat data...</string>
     <string name="state_empty">Belum ada data hewan</string>
     <string name="state_error">Data gagal dimuat</string>
+    <string name="hewan_title">Daftar Hewan</string>
+    <string name="hewan_search_hint">Cari nama, jenis, atau status</string>
+    <string name="hewan_add">Tambah Hewan</string>
+    <string name="hewan_price_format">Harga: %1$s</string>
+    <string name="hewan_birth_format">Lahir: %1$s</string>
+    <string name="hewan_status_format">Status: %1$s</string>
 </resources>
