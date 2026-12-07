@@ -1,0 +1,40 @@
+package com.example.ternakku.app.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.example.ternakku.ui.screens.auth.LoginScreen
+import com.example.ternakku.ui.screens.splash.SplashScreen
+
+@Composable
+fun TernakKuNavHost() {
+    val navController = rememberNavController()
+    NavHost(navController = navController, startDestination = Routes.SPLASH) {
+        composable(Routes.SPLASH) {
+            SplashScreen { destination ->
+                navController.navigate(destination) { popUpTo(Routes.SPLASH) { inclusive = true } }
+            }
+        }
+        composable(Routes.LOGIN) {
+            LoginScreen(onLoginSuccess = {
+                navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } }
+            })
+        }
+        composable(Routes.DASHBOARD) { PlaceholderScreen(Routes.DASHBOARD) }
+        composable(Routes.HEWAN) { PlaceholderScreen(Routes.HEWAN) }
+        composable(
+            route = Routes.HEWAN_DETAIL,
+            arguments = listOf(navArgument("id") { type = NavType.IntType })
+        ) { PlaceholderScreen(Routes.HEWAN_DETAIL) }
+        composable(Routes.HEWAN_FORM) { PlaceholderScreen(Routes.HEWAN_FORM) }
+        composable(Routes.PROFILE) { PlaceholderScreen(Routes.PROFILE) }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(route: String) {
+    androidx.compose.material3.Text(route)
+}
