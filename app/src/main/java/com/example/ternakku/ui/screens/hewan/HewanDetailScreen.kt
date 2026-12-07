@@ -55,6 +55,9 @@ fun HewanDetailScreen(
                 Text(stringResource(R.string.hewan_birth_format, formatTanggal(hewan.tanggalLahir)))
                 Text(stringResource(R.string.hewan_price_format, formatRupiah(hewan.harga)))
                 Text(stringResource(R.string.hewan_status_format, hewan.status))
+                TextButton(onClick = { showDeleteDialog.value = true }) {
+                    Text(stringResource(R.string.btn_delete))
+                }
             }
         }
     }
