@@ -9,6 +9,9 @@
     <string name="register_title">Buat Akun</string>
     <string name="register_username">Nama pengguna</string>
     <string name="error_register_required">Semua field wajib diisi</string>
+    <string name="btn_open_register">Belum punya akun? Daftar</string>
+    <string name="btn_back_login">Sudah punya akun? Masuk</string>
+    <string name="error_unknown">Terjadi kesalahan</string>
     <string name="error_required">Field wajib diisi</string>
     <string name="error_login_required">Email dan password wajib diisi</string>
     <string name="error_network">Terjadi kesalahan jaringan</string>

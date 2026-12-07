@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -25,6 +26,7 @@ import com.example.ternakku.ui.viewmodel.AuthViewModelFactory
 @Composable
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
+    onRegister: () -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(),
     viewModel: AuthViewModel = viewModel(factory = AuthViewModelFactory(ServiceLocator.authRepository))
 ) {
@@ -44,6 +46,7 @@ fun LoginScreen(
             AppTextField(value = state.password, onValueChange = viewModel::updatePassword, label = R.string.login_password)
             state.errorMessage?.let { ErrorBanner(it) }
             AppButton(text = R.string.btn_login, onClick = viewModel::login, loading = state.isLoading)
+            TextButton(onClick = onRegister) { Text(stringResource(R.string.btn_open_register)) }
         }
     }
 }

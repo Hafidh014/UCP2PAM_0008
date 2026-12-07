@@ -11,6 +11,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ternakku.core.ui.components.BottomBar
 import com.example.ternakku.ui.screens.auth.LoginScreen
+import com.example.ternakku.ui.screens.auth.RegisterScreen
 import com.example.ternakku.ui.screens.dashboard.DashboardScreen
 import com.example.ternakku.ui.screens.hewan.HewanDetailScreen
 import com.example.ternakku.ui.screens.hewan.HewanFormScreen
@@ -43,10 +44,15 @@ fun TernakKuNavHost() {
                     navController.navigate(destination) { popUpTo(Routes.SPLASH) { inclusive = true } }
                 })
             }
-            composable(Routes.LOGIN) {
-                LoginScreen(onLoginSuccess = {
-                    navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } }
-                }, contentPadding = padding)
+                composable(Routes.LOGIN) {
+                LoginScreen(
+                    onLoginSuccess = { navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } } },
+                    onRegister = { navController.navigate("register") },
+                    contentPadding = padding
+                )
+            }
+            composable("register") {
+                RegisterScreen(onRegistered = { navController.popBackStack() }, contentPadding = padding)
             }
             composable(Routes.DASHBOARD) { DashboardScreen(contentPadding = padding) }
             composable(Routes.HEWAN) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }, contentPadding = padding) }
