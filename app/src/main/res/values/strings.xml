@@ -43,6 +43,8 @@
     <string name="btn_delete">Hapus</string>
     <string name="dashboard_title">Dashboard</string>
     <string name="dashboard_total">Total Hewan</string>
+    <string name="dashboard_subtitle">Ringkasan data ternak dari server</string>
+    <string name="dashboard_empty_hint">Tambahkan data hewan untuk melihat ringkasan.</string>
     <string name="profile_title">Profil</string>
     <string name="profile_session_active">Sesi login aktif</string>
     <string name="btn_logout">Keluar</string>

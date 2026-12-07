@@ -34,8 +34,12 @@ fun DashboardScreen(
             modifier = Modifier.fillMaxSize().padding(contentPadding).padding(dimensionResource(R.dimen.dimen_padding_medium)),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
         ) {
-            Text(stringResource(R.string.dashboard_title))
+            Text(stringResource(R.string.dashboard_title), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
+            Text(stringResource(R.string.dashboard_subtitle))
             KpiCard(R.string.dashboard_total, state.totalHewan)
+            if (state.totalHewan == 0) {
+                Text(stringResource(R.string.dashboard_empty_hint))
+            }
         }
     }
 }
