@@ -21,4 +21,13 @@
     <string name="nav_dashboard">Beranda</string>
     <string name="nav_hewan">Hewan</string>
     <string name="nav_profile">Profil</string>
+    <string name="hewan_form_title_add">Tambah Hewan</string>
+    <string name="hewan_form_title_edit">Edit Hewan</string>
+    <string name="hewan_name">Nama hewan</string>
+    <string name="hewan_type">Jenis hewan</string>
+    <string name="hewan_birth_date">Tanggal lahir (YYYY-MM-DD)</string>
+    <string name="hewan_price">Harga</string>
+    <string name="hewan_status">Status</string>
+    <string name="btn_save">Simpan</string>
+    <string name="error_form_required">Lengkapi data hewan dengan benar</string>
 </resources>
