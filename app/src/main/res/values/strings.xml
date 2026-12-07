@@ -18,4 +18,7 @@
     <string name="hewan_price_format">Harga: %1$s</string>
     <string name="hewan_birth_format">Lahir: %1$s</string>
     <string name="hewan_status_format">Status: %1$s</string>
+    <string name="nav_dashboard">Beranda</string>
+    <string name="nav_hewan">Hewan</string>
+    <string name="nav_profile">Profil</string>
 </resources>
