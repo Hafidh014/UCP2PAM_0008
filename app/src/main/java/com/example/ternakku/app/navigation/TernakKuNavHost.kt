@@ -7,6 +7,9 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.ternakku.ui.screens.auth.LoginScreen
+import com.example.ternakku.ui.screens.hewan.HewanDetailScreen
+import com.example.ternakku.ui.screens.hewan.HewanFormScreen
+import com.example.ternakku.ui.screens.hewan.HewanListScreen
 import com.example.ternakku.ui.screens.splash.SplashScreen
 
 @Composable
@@ -23,13 +26,18 @@ fun TernakKuNavHost() {
                 navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } }
             })
         }
-        composable(Routes.DASHBOARD) { PlaceholderScreen(Routes.DASHBOARD) }
-        composable(Routes.HEWAN) { PlaceholderScreen(Routes.HEWAN) }
+        composable(Routes.DASHBOARD) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }) }
+        composable(Routes.HEWAN) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }) }
         composable(
             route = Routes.HEWAN_DETAIL,
             arguments = listOf(navArgument("id") { type = NavType.IntType })
-        ) { PlaceholderScreen(Routes.HEWAN_DETAIL) }
-        composable(Routes.HEWAN_FORM) { PlaceholderScreen(Routes.HEWAN_FORM) }
+        ) { entry ->
+            HewanDetailScreen(entry.arguments?.getInt("id") ?: return@composable)
+        }
+        composable(Routes.HEWAN_FORM) { entry ->
+            val editId = entry.arguments?.getString("editId")?.toIntOrNull()
+            HewanFormScreen(editId = editId, onSaved = { navController.popBackStack() })
+        }
         composable(Routes.PROFILE) { PlaceholderScreen(Routes.PROFILE) }
     }
 }
