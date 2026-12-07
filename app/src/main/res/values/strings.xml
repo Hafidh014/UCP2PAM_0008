@@ -7,6 +7,7 @@
     <string name="btn_login">Masuk</string>
     <string name="btn_register">Daftar</string>
     <string name="error_required">Field wajib diisi</string>
+    <string name="error_login_required">Email dan password wajib diisi</string>
     <string name="error_network">Terjadi kesalahan jaringan</string>
     <string name="state_loading">Memuat data...</string>
     <string name="state_empty">Belum ada data hewan</string>
