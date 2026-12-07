@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.example.ternakku.data.model.HewanRequest
+import com.example.ternakku.data.model.Hewan
 import com.example.ternakku.data.repository.ApiResult
 import com.example.ternakku.data.repository.HewanRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -25,6 +26,30 @@ data class HewanFormUiState(
 class HewanFormViewModel(private val repository: HewanRepository, private val editId: Int?) : ViewModel() {
     private val _uiState = MutableStateFlow(HewanFormUiState())
     val uiState: StateFlow<HewanFormUiState> = _uiState.asStateFlow()
+
+    init {
+        if (editId != null) loadForEdit(editId)
+    }
+
+    private fun loadForEdit(id: Int) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true)
+            when (val result = repository.getById(id)) {
+                is ApiResult.Success -> _uiState.value = result.data.toFormState()
+                    .copy(isLoading = false)
+                is ApiResult.Error -> _uiState.value = _uiState.value.copy(isLoading = false, errorMessage = result.message)
+                ApiResult.Loading -> Unit
+            }
+        }
+    }
+
+    private fun Hewan.toFormState() = HewanFormUiState(
+        nama = nama,
+        jenis = jenis,
+        tanggalLahir = tanggalLahir,
+        harga = harga.toString(),
+        status = status
+    )
 
     fun updateNama(value: String) { _uiState.value = _uiState.value.copy(nama = value, errorMessage = null) }
     fun updateJenis(value: String) { _uiState.value = _uiState.value.copy(jenis = value, errorMessage = null) }
