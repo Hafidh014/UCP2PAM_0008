@@ -14,9 +14,9 @@ fun TernakKuNavHost() {
     val navController = rememberNavController()
     NavHost(navController = navController, startDestination = Routes.SPLASH) {
         composable(Routes.SPLASH) {
-            SplashScreen { destination ->
+            SplashScreen(onDestination = { destination ->
                 navController.navigate(destination) { popUpTo(Routes.SPLASH) { inclusive = true } }
-            }
+            })
         }
         composable(Routes.LOGIN) {
             LoginScreen(onLoginSuccess = {
