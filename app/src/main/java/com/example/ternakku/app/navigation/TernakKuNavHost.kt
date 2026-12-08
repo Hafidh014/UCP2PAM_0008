@@ -55,9 +55,21 @@ fun TernakKuNavHost() {
                 RegisterScreen(onRegistered = { navController.popBackStack() }, contentPadding = padding)
             }
             composable(Routes.DASHBOARD) { DashboardScreen(contentPadding = padding) }
-            composable(Routes.HEWAN) { HewanListScreen(onHewanClick = { navController.navigate(Routes.detail(it)) }, contentPadding = padding) }
+            composable(Routes.HEWAN) {
+                HewanListScreen(
+                    onHewanClick = { navController.navigate(Routes.detail(it)) },
+                    onAdd = { navController.navigate(Routes.form()) },
+                    contentPadding = padding
+                )
+            }
             composable(Routes.HEWAN_DETAIL, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
-                HewanDetailScreen(entry.arguments?.getInt("id") ?: return@composable, onDeleted = { navController.popBackStack() }, contentPadding = padding)
+                val id = entry.arguments?.getInt("id") ?: return@composable
+                HewanDetailScreen(
+                    id = id,
+                    onEdit = { navController.navigate(Routes.form(id)) },
+                    onDeleted = { navController.popBackStack() },
+                    contentPadding = padding
+                )
             }
             composable(Routes.HEWAN_FORM) { entry ->
                 HewanFormScreen(entry.arguments?.getString("editId")?.toIntOrNull(), onSaved = { navController.popBackStack() }, contentPadding = padding)

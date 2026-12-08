@@ -2,6 +2,7 @@ package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -24,7 +25,8 @@ fun AppButton(
         enabled = enabled && !loading,
         modifier = modifier
             .fillMaxWidth()
-            .height(dimensionResource(R.dimen.dimen_component_height))
+            .height(dimensionResource(R.dimen.dimen_component_height)),
+        shape = RoundedCornerShape(dimensionResource(R.dimen.dimen_radius_button))
     ) {
         if (loading) CircularProgressIndicator() else Text(stringResource(text))
     }

@@ -26,5 +26,20 @@ fun ternakkuTypography() = Typography(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.Bold,
         fontSize = dimensionResource(R.dimen.text_size_heading).value.sp
+    ),
+    displaySmall = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Bold,
+        fontSize = dimensionResource(R.dimen.text_size_display).value.sp
+    ),
+    labelMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Medium,
+        fontSize = dimensionResource(R.dimen.text_size_label).value.sp
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = FontFamily.Default,
+        fontWeight = FontWeight.Normal,
+        fontSize = dimensionResource(R.dimen.text_size_body_small).value.sp
     )
 )

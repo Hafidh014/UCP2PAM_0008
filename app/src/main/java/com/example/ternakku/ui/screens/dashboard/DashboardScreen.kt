@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,6 +15,7 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.ternakku.R
+import com.example.ternakku.core.ui.components.BrandHeader
 import com.example.ternakku.core.ui.components.ErrorBanner
 import com.example.ternakku.core.ui.components.KpiCard
 import com.example.ternakku.core.ui.components.LoadingView
@@ -29,16 +31,20 @@ fun DashboardScreen(
     val state by viewModel.uiState.collectAsState()
     when {
         state.isLoading -> LoadingView(Modifier.fillMaxSize())
-        state.errorMessage != null -> ErrorBanner(state.errorMessage ?: "")
+        state.errorMessage != null -> ErrorBanner(state.errorMessage ?: stringResource(R.string.error_unknown))
         else -> Column(
-            modifier = Modifier.fillMaxSize().padding(contentPadding).padding(dimensionResource(R.dimen.dimen_padding_medium)),
+            modifier = Modifier.fillMaxSize().padding(contentPadding),
             verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
         ) {
-            Text(stringResource(R.string.dashboard_title), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
-            Text(stringResource(R.string.dashboard_subtitle))
-            KpiCard(R.string.dashboard_total, state.totalHewan)
-            if (state.totalHewan == 0) {
-                Text(stringResource(R.string.dashboard_empty_hint))
+            BrandHeader()
+            Column(
+                modifier = Modifier.padding(dimensionResource(R.dimen.dimen_padding_medium)),
+                verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
+            ) {
+                Text(stringResource(R.string.dashboard_title), style = androidx.compose.material3.MaterialTheme.typography.headlineMedium)
+                Text(stringResource(R.string.dashboard_subtitle), color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant)
+                KpiCard(R.string.dashboard_total, state.totalHewan, Modifier.fillMaxWidth())
+                if (state.totalHewan == 0) Text(stringResource(R.string.dashboard_empty_hint))
             }
         }
     }

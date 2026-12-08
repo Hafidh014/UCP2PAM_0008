@@ -30,6 +30,6 @@ class ApiClient(tokenStorage: TokenStorage) {
     val hewanApi: HewanApi = retrofit.create(HewanApi::class.java)
 
     private companion object {
-        const val BASE_URL = "http://192.168.1.8:3000/api/v1/"
+        const val BASE_URL = "http://172.20.10.6:3000/api/v1/"
     }
 }

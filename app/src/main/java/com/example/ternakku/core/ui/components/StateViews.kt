@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -26,11 +27,14 @@ fun LoadingView(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun EmptyView(modifier: Modifier = Modifier) {
+fun EmptyView(modifier: Modifier = Modifier, title: Int = R.string.empty_data_title, message: Int = R.string.empty_data_message) {
     Column(
         modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_large)),
         horizontalAlignment = Alignment.CenterHorizontally
-    ) { Text(stringResource(R.string.state_empty)) }
+    ) {
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(message), style = MaterialTheme.typography.bodyMedium)
+    }
 }
 
 @Composable
@@ -43,8 +47,15 @@ fun ErrorView(modifier: Modifier = Modifier) {
 
 @Composable
 fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
-    Text(
-        text = message,
-        modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_small))
-    )
+    androidx.compose.material3.Surface(
+        modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_small)),
+        color = androidx.compose.material3.MaterialTheme.colorScheme.errorContainer,
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(dimensionResource(R.dimen.dimen_radius_field))
+    ) {
+        Text(
+            text = message,
+            color = androidx.compose.material3.MaterialTheme.colorScheme.onErrorContainer,
+            modifier = Modifier.padding(dimensionResource(R.dimen.dimen_padding_small))
+        )
+    }
 }
