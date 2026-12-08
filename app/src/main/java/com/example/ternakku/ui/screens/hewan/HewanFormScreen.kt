@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.screens.hewan
+﻿package com.example.ternakku.ui.screens.hewan
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +33,7 @@ import com.example.ternakku.ui.viewmodel.HewanFormViewModel
 import com.example.ternakku.ui.viewmodel.HewanFormViewModelFactory
 
 @Composable
+/** Menjalankan fungsi HewanFormScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun HewanFormScreen(
     editId: Int?,
     onSaved: () -> Unit,
@@ -91,3 +92,4 @@ fun HewanFormScreen(
         AppButton(R.string.btn_save, viewModel::save, loading = state.isLoading)
     }
 }
+

@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -22,9 +22,12 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(AuthUiState())
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
+    /** Menjalankan fungsi updateEmail untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateEmail(value: String) { _uiState.value = _uiState.value.copy(email = value, errorMessage = null) }
+    /** Menjalankan fungsi updatePassword untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updatePassword(value: String) { _uiState.value = _uiState.value.copy(password = value, errorMessage = null) }
 
+    /** Menjalankan fungsi login untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun login() {
         val state = _uiState.value
         if (state.email.isBlank() || state.password.isBlank()) {
@@ -41,6 +44,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         }
     }
 
+    /** Menjalankan fungsi logout untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun logout() {
         repository.logout()
         _uiState.value = AuthUiState()
@@ -53,3 +57,4 @@ class AuthViewModelFactory(private val repository: AuthRepository) : ViewModelPr
         return AuthViewModel(repository) as T
     }
 }
+

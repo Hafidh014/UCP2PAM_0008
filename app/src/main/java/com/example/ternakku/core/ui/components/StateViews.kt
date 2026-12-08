@@ -1,4 +1,4 @@
-package com.example.ternakku.core.ui.components
+﻿package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,7 +14,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.ternakku.R
 
+/** Menampilkan indikator ketika aplikasi sedang mengambil atau memproses data. */
 @Composable
+/** Menjalankan fungsi LoadingView untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun LoadingView(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_large)),
@@ -26,7 +28,9 @@ fun LoadingView(modifier: Modifier = Modifier) {
     }
 }
 
+/** Menampilkan informasi ketika daftar data masih kosong. */
 @Composable
+/** Menjalankan fungsi EmptyView untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun EmptyView(modifier: Modifier = Modifier, title: Int = R.string.empty_data_title, message: Int = R.string.empty_data_message) {
     Column(
         modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_large)),
@@ -37,7 +41,9 @@ fun EmptyView(modifier: Modifier = Modifier, title: Int = R.string.empty_data_ti
     }
 }
 
+/** Menampilkan pesan error umum pada halaman. */
 @Composable
+/** Menjalankan fungsi ErrorView untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun ErrorView(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_large)),
@@ -45,7 +51,9 @@ fun ErrorView(modifier: Modifier = Modifier) {
     ) { Text(stringResource(R.string.state_error)) }
 }
 
+/** Menampilkan error spesifik dalam banner yang mudah terlihat pengguna. */
 @Composable
+/** Menjalankan fungsi ErrorBanner untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
     androidx.compose.material3.Surface(
         modifier = modifier.fillMaxWidth().padding(dimensionResource(R.dimen.dimen_padding_small)),
@@ -59,3 +67,4 @@ fun ErrorBanner(message: String, modifier: Modifier = Modifier) {
         )
     }
 }
+

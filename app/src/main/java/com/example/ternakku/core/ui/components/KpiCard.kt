@@ -1,4 +1,4 @@
-package com.example.ternakku.core.ui.components
+﻿package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,7 +19,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.ternakku.R
 
+/** Card ringkasan untuk menampilkan label KPI dan nilai statistik. */
 @Composable
+/** Menjalankan fungsi KpiCard untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun KpiCard(label: Int, value: Int, modifier: Modifier = Modifier) {
     Card(modifier = modifier) {
         Row(modifier = Modifier.padding(dimensionResource(R.dimen.dimen_padding_medium))) {
@@ -36,3 +38,4 @@ fun KpiCard(label: Int, value: Int, modifier: Modifier = Modifier) {
         }
     }
 }
+

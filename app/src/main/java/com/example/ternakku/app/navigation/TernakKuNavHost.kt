@@ -1,4 +1,4 @@
-package com.example.ternakku.app.navigation
+﻿package com.example.ternakku.app.navigation
 
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
@@ -20,11 +20,13 @@ import com.example.ternakku.ui.screens.profile.ProfileScreen
 import com.example.ternakku.ui.screens.splash.SplashScreen
 
 @Composable
+        /** Menjalankan fungsi TernakKuNavHost untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun TernakKuNavHost() {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val showBottomBar = currentRoute == Routes.DASHBOARD || currentRoute == Routes.HEWAN || currentRoute == Routes.PROFILE
+    val showBottomBar =
+        currentRoute == Routes.DASHBOARD || currentRoute == Routes.HEWAN || currentRoute == Routes.PROFILE
 
     Scaffold(
         bottomBar = {
@@ -32,7 +34,9 @@ fun TernakKuNavHost() {
                 BottomBar(
                     selectedRoute = currentRoute ?: Routes.DASHBOARD,
                     onRouteSelected = { route ->
-                        navController.navigate(route) { launchSingleTop = true; restoreState = true }
+                        navController.navigate(route) {
+                            launchSingleTop = true; restoreState = true
+                        }
                     }
                 )
             }
@@ -41,18 +45,31 @@ fun TernakKuNavHost() {
         NavHost(navController = navController, startDestination = Routes.SPLASH) {
             composable(Routes.SPLASH) {
                 SplashScreen(onDestination = { destination ->
-                    navController.navigate(destination) { popUpTo(Routes.SPLASH) { inclusive = true } }
+                    navController.navigate(destination) {
+                        popUpTo(Routes.SPLASH) {
+                            inclusive = true
+                        }
+                    }
                 })
             }
-                composable(Routes.LOGIN) {
+            composable(Routes.LOGIN) {
                 LoginScreen(
-                    onLoginSuccess = { navController.navigate(Routes.DASHBOARD) { popUpTo(Routes.LOGIN) { inclusive = true } } },
+                    onLoginSuccess = {
+                        navController.navigate(Routes.DASHBOARD) {
+                            popUpTo(Routes.LOGIN) {
+                                inclusive = true
+                            }
+                        }
+                    },
                     onRegister = { navController.navigate("register") },
                     contentPadding = padding
                 )
             }
             composable("register") {
-                RegisterScreen(onRegistered = { navController.popBackStack() }, contentPadding = padding)
+                RegisterScreen(
+                    onRegistered = { navController.popBackStack() },
+                    contentPadding = padding
+                )
             }
             composable(Routes.DASHBOARD) { DashboardScreen(contentPadding = padding) }
             composable(Routes.HEWAN) {
@@ -62,7 +79,10 @@ fun TernakKuNavHost() {
                     contentPadding = padding
                 )
             }
-            composable(Routes.HEWAN_DETAIL, arguments = listOf(navArgument("id") { type = NavType.IntType })) { entry ->
+            composable(
+                Routes.HEWAN_DETAIL,
+                arguments = listOf(navArgument("id") { type = NavType.IntType })
+            ) { entry ->
                 val id = entry.arguments?.getInt("id") ?: return@composable
                 HewanDetailScreen(
                     id = id,
@@ -72,9 +92,22 @@ fun TernakKuNavHost() {
                 )
             }
             composable(Routes.HEWAN_FORM) { entry ->
-                HewanFormScreen(entry.arguments?.getString("editId")?.toIntOrNull(), onSaved = { navController.popBackStack() }, contentPadding = padding)
+                HewanFormScreen(
+                    entry.arguments?.getString("editId")?.toIntOrNull(),
+                    onSaved = { navController.popBackStack() },
+                    contentPadding = padding
+                )
             }
-            composable(Routes.PROFILE) { ProfileScreen(onLogout = { navController.navigate(Routes.LOGIN) { popUpTo(0) } }, contentPadding = padding) }
+            composable(Routes.PROFILE) {
+                ProfileScreen(onLogout = {
+                    navController.navigate(Routes.LOGIN) {
+                        popUpTo(
+                            0
+                        )
+                    }
+                }, contentPadding = padding)
+            }
         }
     }
 }
+

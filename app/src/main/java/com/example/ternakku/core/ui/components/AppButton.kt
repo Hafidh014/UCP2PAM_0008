@@ -1,4 +1,4 @@
-package com.example.ternakku.core.ui.components
+﻿package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -12,7 +12,9 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.ternakku.R
 
+/** Tombol standar aplikasi yang mendukung kondisi aktif, nonaktif, dan loading. */
 @Composable
+/** Menjalankan fungsi AppButton untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun AppButton(
     text: Int,
     onClick: () -> Unit,
@@ -31,3 +33,4 @@ fun AppButton(
         if (loading) CircularProgressIndicator() else Text(stringResource(text))
     }
 }
+

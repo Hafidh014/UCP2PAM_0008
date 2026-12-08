@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -25,6 +25,7 @@ class HewanDetailViewModel(private val repository: HewanRepository, private val 
 
     init { loadDetail() }
 
+    /** Menjalankan fungsi delete untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun delete() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isDeleting = true, errorMessage = null)
@@ -36,6 +37,7 @@ class HewanDetailViewModel(private val repository: HewanRepository, private val 
         }
     }
 
+    /** Menjalankan fungsi loadDetail untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     private fun loadDetail() {
         viewModelScope.launch {
             when (val result = repository.getById(id)) {
@@ -51,3 +53,4 @@ class HewanDetailViewModelFactory(private val repository: HewanRepository, priva
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = HewanDetailViewModel(repository, id) as T
 }
+

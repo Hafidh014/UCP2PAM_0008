@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -31,6 +31,7 @@ class HewanFormViewModel(private val repository: HewanRepository, private val ed
         if (editId != null) loadForEdit(editId)
     }
 
+    /** Menjalankan fungsi loadForEdit untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     private fun loadForEdit(id: Int) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
@@ -51,12 +52,18 @@ class HewanFormViewModel(private val repository: HewanRepository, private val ed
         status = status
     )
 
+    /** Menjalankan fungsi updateNama untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateNama(value: String) { _uiState.value = _uiState.value.copy(nama = value, errorMessage = null) }
+    /** Menjalankan fungsi updateJenis untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateJenis(value: String) { _uiState.value = _uiState.value.copy(jenis = value, errorMessage = null) }
+    /** Menjalankan fungsi updateTanggalLahir untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateTanggalLahir(value: String) { _uiState.value = _uiState.value.copy(tanggalLahir = value, errorMessage = null) }
+    /** Menjalankan fungsi updateHarga untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateHarga(value: String) { _uiState.value = _uiState.value.copy(harga = value.filter(Char::isDigit), errorMessage = null) }
+    /** Menjalankan fungsi updateStatus untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateStatus(value: String) { _uiState.value = _uiState.value.copy(status = value, errorMessage = null) }
 
+    /** Menjalankan fungsi save untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun save() {
         val state = _uiState.value
         val harga = state.harga.toIntOrNull()
@@ -81,3 +88,4 @@ class HewanFormViewModelFactory(private val repository: HewanRepository, private
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = HewanFormViewModel(repository, editId) as T
 }
+

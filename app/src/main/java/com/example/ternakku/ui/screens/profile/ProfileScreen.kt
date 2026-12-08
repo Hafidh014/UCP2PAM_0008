@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.screens.profile
+﻿package com.example.ternakku.ui.screens.profile
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +26,7 @@ import com.example.ternakku.core.ui.components.ConfirmDialog
 import com.example.ternakku.di.ServiceLocator
 
 @Composable
+/** Menjalankan fungsi ProfileScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun ProfileScreen(onLogout: () -> Unit, contentPadding: PaddingValues = PaddingValues()) {
     val showLogoutDialog = remember { mutableStateOf(false) }
     if (showLogoutDialog.value) {
@@ -58,3 +59,4 @@ fun ProfileScreen(onLogout: () -> Unit, contentPadding: PaddingValues = PaddingV
         AppButton(R.string.btn_logout, onClick = { showLogoutDialog.value = true })
     }
 }
+

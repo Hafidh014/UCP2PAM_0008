@@ -1,10 +1,11 @@
-package com.example.ternakku.ui.screens.auth
+﻿package com.example.ternakku.ui.screens.auth
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,12 +28,50 @@ import com.example.ternakku.ui.viewmodel.RegisterViewModel
 import com.example.ternakku.ui.viewmodel.RegisterViewModelFactory
 
 @Composable
-fun RegisterScreen(onRegistered: () -> Unit, contentPadding: PaddingValues = PaddingValues(), viewModel: RegisterViewModel = viewModel(factory = RegisterViewModelFactory(ServiceLocator.authRepository))) {
+        /** Menjalankan fungsi RegisterScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
+fun RegisterScreen(
+    onRegistered: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues(),
+    viewModel: RegisterViewModel = viewModel(
+        factory = RegisterViewModelFactory(ServiceLocator.authRepository)
+    )
+) {
     val state by viewModel.uiState.collectAsState()
     var passwordVisible by remember { mutableStateOf(false) }
-    if (state.isRegistered) onRegistered()
-    Column(Modifier.fillMaxSize().padding(contentPadding).padding(dimensionResource(R.dimen.dimen_padding_medium)), verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))) {
-        Text(stringResource(R.string.register_title), style = MaterialTheme.typography.headlineMedium)
+    if (state.isRegistered) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
+                .padding(dimensionResource(R.dimen.dimen_padding_large)),
+            verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
+        ) {
+            Text(
+                stringResource(R.string.register_title),
+                style = MaterialTheme.typography.headlineMedium
+            )
+            Card {
+                Text(
+                    text = stringResource(R.string.register_success),
+                    modifier = Modifier.padding(dimensionResource(R.dimen.dimen_padding_medium)),
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+            AppButton(R.string.btn_login, onRegistered)
+        }
+        return
+    }
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(contentPadding)
+            .padding(dimensionResource(R.dimen.dimen_padding_medium)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.dimen_spacing_medium))
+    ) {
+        Text(
+            stringResource(R.string.register_title),
+            style = MaterialTheme.typography.headlineMedium
+        )
         AppTextField(state.username, viewModel::updateUsername, R.string.register_username)
         AppTextField(state.email, viewModel::updateEmail, R.string.login_email)
         AppTextField(
@@ -47,3 +86,4 @@ fun RegisterScreen(onRegistered: () -> Unit, contentPadding: PaddingValues = Pad
         AppButton(R.string.btn_register, viewModel::register, loading = state.isLoading)
     }
 }
+

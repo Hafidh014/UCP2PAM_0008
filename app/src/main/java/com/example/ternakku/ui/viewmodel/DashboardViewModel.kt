@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -18,6 +18,7 @@ class DashboardViewModel(private val repository: HewanRepository) : ViewModel() 
 
     init { load() }
 
+    /** Menjalankan fungsi load untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     private fun load() {
         viewModelScope.launch {
             when (val result = repository.getAll()) {
@@ -33,3 +34,4 @@ class DashboardViewModelFactory(private val repository: HewanRepository) : ViewM
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = DashboardViewModel(repository) as T
 }
+

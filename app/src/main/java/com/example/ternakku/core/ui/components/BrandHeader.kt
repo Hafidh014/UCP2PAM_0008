@@ -1,4 +1,4 @@
-package com.example.ternakku.core.ui.components
+﻿package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
@@ -23,7 +23,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import com.example.ternakku.R
 
+/** Header branding berisi nama aplikasi, ikon ternak, dan tagline. */
 @Composable
+/** Menjalankan fungsi BrandHeader untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun BrandHeader(modifier: Modifier = Modifier) {
     Column(
         modifier = modifier
@@ -53,3 +55,4 @@ fun BrandHeader(modifier: Modifier = Modifier) {
         )
     }
 }
+

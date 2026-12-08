@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -29,6 +29,7 @@ class HewanListViewModel(private val repository: HewanRepository) : ViewModel() 
 
     init { loadHewan() }
 
+    /** Menjalankan fungsi loadHewan untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun loadHewan() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null)
@@ -40,6 +41,7 @@ class HewanListViewModel(private val repository: HewanRepository) : ViewModel() 
         }
     }
 
+    /** Menjalankan fungsi updateQuery untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateQuery(query: String) { _uiState.value = _uiState.value.copy(query = query) }
 }
 
@@ -47,3 +49,4 @@ class HewanListViewModelFactory(private val repository: HewanRepository) : ViewM
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T = HewanListViewModel(repository) as T
 }
+

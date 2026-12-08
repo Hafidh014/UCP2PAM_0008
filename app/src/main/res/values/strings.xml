@@ -55,6 +55,7 @@
     <string name="error_register_required">Semua field wajib diisi</string>
     <string name="btn_open_register">Belum punya akun? Daftar</string>
     <string name="btn_back_login">Sudah punya akun? Masuk</string>
+    <string name="register_success">Pendaftaran berhasil. Silakan masuk menggunakan akun baru.</string>
     <string name="error_unknown">Terjadi kesalahan</string>
     <string name="password_visibility">Tampilkan atau sembunyikan password</string>
     <string name="search_clear">Hapus pencarian</string>

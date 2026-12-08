@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.viewmodel
+﻿package com.example.ternakku.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -15,9 +15,13 @@ data class RegisterUiState(val username: String = "", val email: String = "", va
 class RegisterViewModel(private val repository: AuthRepository) : ViewModel() {
     private val _uiState = MutableStateFlow(RegisterUiState())
     val uiState: StateFlow<RegisterUiState> = _uiState.asStateFlow()
+    /** Menjalankan fungsi updateUsername untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateUsername(v: String) { _uiState.value = _uiState.value.copy(username = v, errorMessage = null) }
+    /** Menjalankan fungsi updateEmail untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updateEmail(v: String) { _uiState.value = _uiState.value.copy(email = v, errorMessage = null) }
+    /** Menjalankan fungsi updatePassword untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun updatePassword(v: String) { _uiState.value = _uiState.value.copy(password = v, errorMessage = null) }
+    /** Menjalankan fungsi register untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun register() {
         val s = _uiState.value
         if (s.username.isBlank() || s.email.isBlank() || s.password.isBlank()) { _uiState.value = s.copy(errorMessage = "Semua field wajib diisi"); return }
@@ -35,3 +39,4 @@ class RegisterViewModel(private val repository: AuthRepository) : ViewModel() {
 class RegisterViewModelFactory(private val repository: AuthRepository) : ViewModelProvider.Factory {
     @Suppress("UNCHECKED_CAST") override fun <T : ViewModel> create(modelClass: Class<T>): T = RegisterViewModel(repository) as T
 }
+

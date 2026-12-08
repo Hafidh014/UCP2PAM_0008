@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.theme
+﻿package com.example.ternakku.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -7,6 +7,7 @@ import androidx.compose.ui.res.colorResource
 import com.example.ternakku.R
 
 @Composable
+/** Menjalankan fungsi ternakkuColorScheme untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 private fun ternakkuColorScheme() = lightColorScheme(
     primary = colorResource(R.color.color_primary),
     onPrimary = colorResource(R.color.color_on_primary),
@@ -23,6 +24,7 @@ private fun ternakkuColorScheme() = lightColorScheme(
 )
 
 @Composable
+/** Menjalankan fungsi TernakkuTheme untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun TernakkuTheme(content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = ternakkuColorScheme(),
@@ -30,3 +32,4 @@ fun TernakkuTheme(content: @Composable () -> Unit) {
         content = content
     )
 }
+

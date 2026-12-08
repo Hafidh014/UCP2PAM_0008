@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.screens.auth
+﻿package com.example.ternakku.ui.screens.auth
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -28,6 +28,7 @@ import com.example.ternakku.ui.viewmodel.AuthViewModel
 import com.example.ternakku.ui.viewmodel.AuthViewModelFactory
 
 @Composable
+/** Menjalankan fungsi LoginScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun LoginScreen(
     onLoginSuccess: () -> Unit,
     onRegister: () -> Unit = {},
@@ -62,3 +63,4 @@ fun LoginScreen(
         }
     }
 }
+

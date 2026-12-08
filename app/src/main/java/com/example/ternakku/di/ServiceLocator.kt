@@ -1,4 +1,4 @@
-package com.example.ternakku.di
+﻿package com.example.ternakku.di
 
 import android.content.Context
 import com.example.ternakku.data.local.TokenStorage
@@ -15,6 +15,7 @@ object ServiceLocator {
     lateinit var hewanRepository: HewanRepository
         private set
 
+    /** Menjalankan fungsi initialize untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
     fun initialize(context: Context) {
         tokenStorage = TokenStorage(context.applicationContext)
         apiClient = ApiClient(tokenStorage)
@@ -22,3 +23,4 @@ object ServiceLocator {
         hewanRepository = HewanRepository(apiClient.hewanApi)
     }
 }
+

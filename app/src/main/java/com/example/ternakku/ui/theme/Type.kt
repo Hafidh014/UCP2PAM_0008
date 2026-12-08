@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.theme
+﻿package com.example.ternakku.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.sp
 import com.example.ternakku.R
 
 @Composable
+/** Menjalankan fungsi ternakkuTypography untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun ternakkuTypography() = Typography(
     bodyLarge = TextStyle(
         fontFamily = FontFamily.Default,
@@ -43,3 +44,4 @@ fun ternakkuTypography() = Typography(
         fontSize = dimensionResource(R.dimen.text_size_body_small).value.sp
     )
 )
+

@@ -1,4 +1,4 @@
-package com.example.ternakku.core.ui.components
+﻿package com.example.ternakku.core.ui.components
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,7 +16,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
 import com.example.ternakku.R
 
+/** Field input reusable untuk teks biasa, password, validasi, dan trailing content. */
 @Composable
+/** Menjalankan fungsi AppTextField untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun AppTextField(
     value: String,
     onValueChange: (String) -> Unit,
@@ -54,3 +56,4 @@ fun AppTextField(
         singleLine = true
     )
 }
+

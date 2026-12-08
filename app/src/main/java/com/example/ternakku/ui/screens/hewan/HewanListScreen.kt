@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.screens.hewan
+﻿package com.example.ternakku.ui.screens.hewan
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -41,6 +41,7 @@ import com.example.ternakku.ui.viewmodel.HewanListViewModel
 import com.example.ternakku.ui.viewmodel.HewanListViewModelFactory
 
 @Composable
+/** Menjalankan fungsi HewanListScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun HewanListScreen(
     onHewanClick: (Int) -> Unit,
     onAdd: () -> Unit = {},
@@ -119,3 +120,4 @@ fun HewanListScreen(
     }
     }
 }
+

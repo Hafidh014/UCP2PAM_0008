@@ -1,4 +1,4 @@
-package com.example.ternakku.ui.screens.splash
+﻿package com.example.ternakku.ui.screens.splash
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +26,7 @@ import com.example.ternakku.ui.viewmodel.SplashViewModel
 import com.example.ternakku.ui.viewmodel.SplashViewModelFactory
 
 @Composable
+/** Menjalankan fungsi SplashScreen untuk memproses aksi atau membuat bagian aplikasi yang terkait. */
 fun SplashScreen(
     onDestination: (String) -> Unit,
     viewModel: SplashViewModel = viewModel(factory = SplashViewModelFactory(ServiceLocator.authRepository))
@@ -49,3 +50,4 @@ fun SplashScreen(
         }
     }
 }
+
